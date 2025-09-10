@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PinExplorer Design System - Exploration & Field Research Theme
+All colors MUST be HSL. Earth tones, forest greens, warm accents.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Clean whites and soft grays */
+    --background: 0 0% 100%;
+    --foreground: 150 15% 15%;
+
+    /* Cards - Subtle earth tone */
+    --card: 30 20% 98%;
+    --card-foreground: 150 15% 15%;
+
+    /* Popovers */
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 15% 15%;
+
+    /* Primary - Deep forest green for exploration */
+    --primary: 150 45% 25%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 150 55% 35%;
+
+    /* Secondary - Warm earth tone */
+    --secondary: 30 25% 88%;
+    --secondary-foreground: 150 45% 25%;
+
+    /* Muted - Soft natural tones */
+    --muted: 45 15% 92%;
+    --muted-foreground: 150 10% 45%;
+
+    /* Accent - Bright exploration orange */
+    --accent: 25 85% 55%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Destructive - Warning red */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* UI Elements */
+    --border: 150 15% 88%;
+    --input: 150 15% 95%;
+    --ring: 150 45% 25%;
+
+    /* Gradients - Earth tone gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-earth: linear-gradient(180deg, hsl(30 25% 96%), hsl(30 15% 92%));
+    --gradient-map: linear-gradient(45deg, hsl(150 35% 45%), hsl(25 75% 45%));
+
+    /* Shadows - Natural, soft shadows */
+    --shadow-soft: 0 2px 8px hsl(150 15% 15% / 0.1);
+    --shadow-elevated: 0 8px 24px hsl(150 15% 15% / 0.15);
+    --shadow-glow: 0 0 20px hsl(var(--primary) / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark theme - Deep forest night */
+    --background: 150 20% 8%;
+    --foreground: 30 15% 90%;
+
+    --card: 150 25% 10%;
+    --card-foreground: 30 15% 90%;
+
+    --popover: 150 20% 8%;
+    --popover-foreground: 30 15% 90%;
+
+    --primary: 150 45% 45%;
+    --primary-foreground: 150 20% 8%;
+    --primary-glow: 150 55% 55%;
+
+    --secondary: 150 15% 18%;
+    --secondary-foreground: 30 15% 90%;
+
+    --muted: 150 15% 15%;
+    --muted-foreground: 30 10% 65%;
+
+    --accent: 25 85% 65%;
+    --accent-foreground: 150 20% 8%;
+
+    --destructive: 0 75% 65%;
+    --destructive-foreground: 150 20% 8%;
+
+    --border: 150 15% 18%;
+    --input: 150 15% 15%;
+    --ring: 150 45% 45%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  @apply bg-muted;
+}
+
+.leaflet-control-attribution {
+  @apply text-xs bg-card/90 text-card-foreground backdrop-blur-sm;
+}
+
+.leaflet-bar {
+  @apply shadow-elevated border-border;
+}
+
+.leaflet-bar a {
+  @apply bg-card text-card-foreground border-border hover:bg-accent;
+}
+
+.custom-pin-marker {
+  filter: drop-shadow(0 2px 4px hsl(var(--primary) / 0.3));
+}
+
+/* Utility classes for line clamping */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
